@@ -1,0 +1,157 @@
+# Frontend plan for the pet adoption experience
+
+This plan is based on the API contract in [docs/openapi.yaml](openapi.yaml) and focuses on the first user-facing experience: showing all available pets with their name, age in months, and image.
+
+## 1. Goal
+
+Create a simple, responsive frontend that lets visitors:
+- browse all available pets
+- see each pet's name
+- see each pet's age in months
+- see at least one image per pet
+- later open a detail/apply flow for adoption requests
+
+## 2. Recommended stack
+
+For a fast, maintainable implementation, use:
+- React + TypeScript
+- Vite for the app shell
+- React Query (or fetch + local state if scope stays small)
+- CSS Modules or Tailwind for styling
+
+This fits well with the Spring Boot backend and the OpenAPI contract.
+
+## 3. Core pages and flows
+
+### Page 1: Pets listing
+Route: `/pets`
+
+Purpose:
+- call `GET /pets`
+- render a card for each pet
+- show:
+  - pet name
+  - age in months
+  - image
+  - optional status badge
+
+### Page 2: Pet details / adoption application
+Route: `/pets/:petId`
+
+Purpose:
+- show full pet information
+- allow a visitor to submit an adoption application through `POST /applications`
+
+### Page 3: Organization review dashboard (later phase)
+Route: `/admin/applications`
+
+Purpose:
+- list applications
+- allow staff to update application status using `PATCH /applications/{applicationId}`
+
+## 4. API integration plan
+
+### A. Load the pet list
+Use:
+- `GET /pets`
+
+This returns the list of available pets and includes fields such as:
+- `id`
+- `name`
+- `ageMonths`
+- `status`
+- `pictureCount`
+
+### B. Load each pet image
+The OpenAPI contract exposes these endpoints:
+- `GET /pets/{petId}/pictures` to retrieve picture IDs
+- `GET /pets/{petId}/pictures/{pictureId}` to retrieve the binary image data
+
+Recommended behavior:
+1. For each pet from `GET /pets`, call `GET /pets/{petId}/pictures`
+2. Take the first picture ID if present
+3. Call `GET /pets/{petId}/pictures/{pictureId}`
+4. Render the image as a `img` element using the returned binary data as a blob URL
+
+### C. Submit an application
+Later, use:
+- `POST /applications`
+
+Fields:
+- `petId`
+- `applicantName`
+- `applicantEmail`
+- `applicantPhone`
+- optional `message`
+
+### D. Review applications
+Later, use:
+- `PATCH /applications/{applicationId}`
+
+This will support statuses such as:
+- `PENDING`
+- `NEEDS_INFO`
+- `APPROVED`
+- `REJECTED`
+
+## 5. Suggested component structure
+
+- `App`
+  - `Navbar`
+  - `PetListPage`
+    - `PetGrid`
+      - `PetCard`
+        - `PetImage`
+        - `PetInfo`
+  - `PetDetailPage`
+    - `ApplicationForm`
+  - `AdminApplicationsPage`
+    - `ApplicationList`
+    - `ApplicationReviewPanel`
+
+## 6. UI behavior and states
+
+The pet listing should support:
+- loading state while fetching pets
+- empty state when no pets are available
+- error state if the API fails
+- responsive layout for mobile and desktop
+
+Each pet card should show:
+- name as the main title
+- age in months as a secondary detail
+- image with a fixed aspect ratio
+- a clear action button such as “View pet” or “Apply”
+
+## 7. Accessibility and UX notes
+
+- Use semantic headings and button labels
+- Add alt text for pet images
+- Ensure keyboard access for all interactive controls
+- Use clear loading and error feedback
+- Keep the first version simple and focused on browsing pets
+
+## 8. Implementation phases
+
+### Phase 1: Pet listing view
+- scaffold React app
+- implement `GET /pets` integration
+- render pet cards with name, age, and image
+- add loading/error/empty states
+
+### Phase 2: Pet details and application form
+- add pet detail page
+- submit adoption applications through the API
+- show success/error feedback
+
+### Phase 3: Review workflow for staff
+- add admin page for applications
+- support status updates and review notes
+
+## 9. Acceptance criteria
+
+The initial frontend is complete when:
+- the app loads available pets from the backend
+- each pet card shows name, age in months, and an image
+- the UI works on mobile and desktop
+- errors and empty states are handled gracefully
