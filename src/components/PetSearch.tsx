@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Breed, PetFilters, Species } from '../types/pet';
+import type { Breed, PetFilters, PetSex, Species } from '../types/pet';
 
 const FELINE_BREEDS: Breed[] = [
   'SIAMESE', 'PERSIAN', 'MAINE_COON', 'RAGDOLL', 'BENGAL',
@@ -32,6 +32,7 @@ type PetSearchProps = {
 export function PetSearch({ onSearch, currentFilters }: PetSearchProps) {
   const [species, setSpecies] = useState<Species | ''>(() => currentFilters.species ?? '');
   const [breed, setBreed] = useState<Breed | ''>(() => currentFilters.breed ?? '');
+  const [sex, setSex] = useState<PetSex | ''>(() => currentFilters.sex ?? '');
   const [minAge, setMinAge] = useState<string>(() => currentFilters.minAgeMonths != null ? String(currentFilters.minAgeMonths) : '');
   const [maxAge, setMaxAge] = useState<string>(() => currentFilters.maxAgeMonths != null ? String(currentFilters.maxAgeMonths) : '');
 
@@ -48,6 +49,7 @@ export function PetSearch({ onSearch, currentFilters }: PetSearchProps) {
     const filters: PetFilters = {};
     if (species) filters.species = species as Species;
     if (breed) filters.breed = breed as Breed;
+    if (sex) filters.sex = sex as PetSex;
     if (minAge !== '') filters.minAgeMonths = Number(minAge);
     if (maxAge !== '') filters.maxAgeMonths = Number(maxAge);
     onSearch(filters);
@@ -56,6 +58,7 @@ export function PetSearch({ onSearch, currentFilters }: PetSearchProps) {
   function handleClear() {
     setSpecies('');
     setBreed('');
+    setSex('');
     setMinAge('');
     setMaxAge('');
     onSearch({});
@@ -79,6 +82,16 @@ export function PetSearch({ onSearch, currentFilters }: PetSearchProps) {
           {availableBreeds.map((b) => (
             <option key={b} value={b}>{formatBreed(b)}</option>
           ))}
+        </select>
+      </div>
+
+      <div className="searchField">
+        <label htmlFor="sex">Sex</label>
+        <select id="sex" value={sex} onChange={(e) => setSex(e.target.value as PetSex | '')}>
+          <option value="">All</option>
+          <option value="MALE">Male</option>
+          <option value="FEMALE">Female</option>
+          <option value="UNKNOWN">Unknown</option>
         </select>
       </div>
 

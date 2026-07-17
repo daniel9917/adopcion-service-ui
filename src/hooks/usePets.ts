@@ -7,6 +7,7 @@ function buildQueryString(filters: PetFilters): string {
   const params = new URLSearchParams();
   if (filters.species) params.set('species', filters.species);
   if (filters.breed) params.set('breed', filters.breed);
+  if (filters.sex) params.set('sex', filters.sex);
   if (filters.minAgeMonths != null) params.set('minAgeMonths', String(filters.minAgeMonths));
   if (filters.maxAgeMonths != null) params.set('maxAgeMonths', String(filters.maxAgeMonths));
   const qs = params.toString();
@@ -92,7 +93,7 @@ export function usePets(filters: PetFilters) {
     return () => {
       cancelled = true;
     };
-  }, [filters.species, filters.breed, filters.minAgeMonths, filters.maxAgeMonths]);
+  }, [filters.species, filters.breed, filters.sex, filters.minAgeMonths, filters.maxAgeMonths]);
 
   return { pets, images, loading, error };
 }
