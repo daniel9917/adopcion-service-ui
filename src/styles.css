@@ -468,6 +468,149 @@ h2 {
   color: #92400e;
 }
 
+.adoptionFormPage {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.adoptionFormCard {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  padding: 2rem;
+}
+
+.adoptionFormHeader {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.adoptionFormHeader h1 {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.adoptionFormSubtitle {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.95rem;
+}
+
+.adoptionFormHeaderIcon {
+  width: 36px;
+  height: 36px;
+  color: #6366f1;
+}
+
+.adoptionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.formLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.formLabelHint {
+  font-weight: 400;
+  color: #9ca3af;
+  font-size: 0.78rem;
+}
+
+.formInput,
+.formTextarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #f9fafb;
+  color: #1f2937;
+  font-family: inherit;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.formInput:focus,
+.formTextarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.formInputError {
+  border-color: #dc2626;
+}
+
+.formInputError:focus {
+  border-color: #dc2626;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.formTextarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.fieldError {
+  font-size: 0.8rem;
+  color: #dc2626;
+}
+
+.formSubmit {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.formSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.successOverlay {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+
+.successModal {
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  padding: 3rem 2.5rem;
+  max-width: 480px;
+}
+
+.successIcon {
+  width: 64px;
+  height: 64px;
+  color: #16a34a;
+  margin-bottom: 1rem;
+}
+
+.successModal h2 {
+  margin: 0 0 0.75rem;
+}
+
+.successModal p {
+  margin: 0 0 1.5rem;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.successModal .btnPrimary {
+  display: inline-block;
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+}
+
 @media (max-width: 768px) {
   .petDetailContent {
     grid-template-columns: 1fr;
