@@ -14,6 +14,26 @@ function buildQueryString(filters: PetFilters): string {
   return qs ? `?${qs}` : '';
 }
 
+async function fetchFirstImage(
+  petId: number,
+  firstPictureId: number | null,
+): Promise<string | null> {
+  let pictureId = firstPictureId;
+
+  if (pictureId == null) {
+    const pictureIdsRes = await fetch(`${API_BASE}/pets/${petId}/pictures`);
+    if (!pictureIdsRes.ok) return null;
+    const pictureIds = (await pictureIdsRes.json()) as number[];
+    if (pictureIds.length === 0) return null;
+    pictureId = pictureIds[0];
+  }
+
+  const pictureRes = await fetch(`${API_BASE}/pets/${petId}/pictures/${pictureId}`);
+  if (!pictureRes.ok) return null;
+  const blob = await pictureRes.blob();
+  return URL.createObjectURL(blob);
+}
+
 export function usePets(filters: PetFilters) {
   const [pets, setPets] = useState<Pet[]>([]);
   const [images, setImages] = useState<Record<number, string | null>>({});
@@ -41,41 +61,23 @@ export function usePets(filters: PetFilters) {
         if (cancelled) return;
         setPets(data);
 
+        const results = await Promise.allSettled(
+          data.map((pet) =>
+            pet.pictureCount > 0
+              ? fetchFirstImage(pet.id, pet.firstPictureId)
+              : Promise.resolve(null),
+          ),
+        );
+
+        if (cancelled) return;
+
         const imageMap: Record<number, string | null> = {};
         const blobUrls: string[] = [];
-
-        for (const pet of data) {
-          if (cancelled) return;
-          try {
-            const pictureIdsResponse = await fetch(`${API_BASE}/pets/${pet.id}/pictures`);
-            if (!pictureIdsResponse.ok) {
-              imageMap[pet.id] = null;
-              continue;
-            }
-            const pictureIds = (await pictureIdsResponse.json()) as number[];
-            if (pictureIds.length === 0) {
-              imageMap[pet.id] = null;
-              continue;
-            }
-            const pictureId = pictureIds[0];
-            const pictureResponse = await fetch(`${API_BASE}/pets/${pet.id}/pictures/${pictureId}`);
-            if (!pictureResponse.ok) {
-              imageMap[pet.id] = null;
-              continue;
-            }
-            const blob = await pictureResponse.blob();
-            const blobUrl = URL.createObjectURL(blob);
-            blobUrls.push(blobUrl);
-            imageMap[pet.id] = blobUrl;
-          } catch {
-            imageMap[pet.id] = null;
-          }
-        }
-
-        if (cancelled) {
-          for (const url of blobUrls) URL.revokeObjectURL(url);
-          return;
-        }
+        data.forEach((pet, i) => {
+          const val = results[i].status === 'fulfilled' ? results[i].value : null;
+          imageMap[pet.id] = val;
+          if (val) blobUrls.push(val);
+        });
 
         prevBlobUrls.current = blobUrls;
         setImages(imageMap);

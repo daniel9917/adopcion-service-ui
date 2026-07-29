@@ -222,3 +222,270 @@ h2 {
 .status.error {
   color: #b91c1c;
 }
+
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.carouselEmpty {
+  background: #e5e7eb;
+  border-radius: 12px;
+  height: 400px;
+}
+
+.carouselMain {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  height: 400px;
+}
+
+.carouselImage {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #1f2937;
+}
+
+.carouselArrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  color: #1f2937;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: background 0.15s;
+}
+
+.carouselArrow:hover {
+  background: white;
+}
+
+.carouselArrowLeft {
+  left: 12px;
+}
+
+.carouselArrowRight {
+  right: 12px;
+}
+
+.carouselDots {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.carouselDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #d1d5db;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s;
+}
+
+.carouselDotActive {
+  background: #6366f1;
+}
+
+.petDetailLoading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 4rem 0;
+  color: #4b5563;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #6366f1;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.petDetailContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.petDetailHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.petDetailHeader h1 {
+  margin: 0;
+}
+
+.petDetailMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.petDetailMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #374151;
+}
+
+.petDetailIcon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #6b7280;
+}
+
+.petDetailDescription {
+  margin-bottom: 1.5rem;
+}
+
+.petDetailDescription h3 {
+  margin: 0 0 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.petDetailDescription h3::before {
+  content: '';
+  display: block;
+  width: 4px;
+  height: 16px;
+  background: #6366f1;
+  border-radius: 2px;
+}
+
+.petDetailDescription p {
+  margin: 0;
+  color: #4b5563;
+  line-height: 1.6;
+}
+
+.petDetailPictures {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.petDetailAdoptBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+  padding: 0.75rem 2rem;
+  transition: all 0.2s ease;
+}
+
+.petDetailAdoptBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.btnIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  color: #6366f1;
+  text-decoration: none;
+  font-weight: 600;
+  transition: gap 0.2s ease;
+}
+
+.backLink:hover {
+  gap: 0.75rem;
+  text-decoration: none;
+}
+
+.backLinkIcon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+
+.backLink:hover .backLinkIcon {
+  transform: translateX(-2px);
+}
+
+.badge--available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge--adopted {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.badge--pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+@media (max-width: 768px) {
+  .petDetailContent {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .petDetailHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .carouselMain {
+    height: 300px;
+  }
+
+  .petDetailAdoptBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

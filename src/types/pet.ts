@@ -23,6 +23,8 @@ export type Pet = {
   breed: Breed | null;
   sex: PetSex;
   ageMonths: number | null;
+  description: string | null;
   status: string;
   pictureCount: number;
+  firstPictureId: number | null;
 };

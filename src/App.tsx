@@ -1,16 +1,18 @@
 import { useState } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { AppHeader } from './components/AppHeader';
 import { PetList } from './components/PetList';
 import { PetSearch } from './components/PetSearch';
+import { PetDetail } from './components/PetDetail';
 import { usePets } from './hooks/usePets';
 import type { PetFilters } from './types/pet';
 
-function App() {
+function CatalogPage() {
   const [filters, setFilters] = useState<PetFilters>({});
   const { pets, images, loading, error } = usePets(filters);
 
   return (
-    <div className="page">
+    <>
       <AppHeader />
       <PetSearch onSearch={setFilters} currentFilters={filters} />
 
@@ -19,6 +21,17 @@ function App() {
       {!loading && !error && pets.length === 0 && <p className="status">No pets match your search.</p>}
 
       {!loading && !error && pets.length > 0 && <PetList pets={pets} images={images} />}
+    </>
+  );
+}
+
+function App() {
+  return (
+    <div className="page">
+      <Routes>
+        <Route path="/" element={<CatalogPage />} />
+        <Route path="/pets/:petId" element={<PetDetail />} />
+      </Routes>
     </div>
   );
 }
