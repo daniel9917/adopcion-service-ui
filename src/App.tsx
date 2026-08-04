@@ -4,6 +4,7 @@ import { AppHeader } from './components/AppHeader';
 import { PetList } from './components/PetList';
 import { PetSearch } from './components/PetSearch';
 import { PetDetail } from './components/PetDetail';
+import { AdoptionForm } from './components/AdoptionForm';
 import { usePets } from './hooks/usePets';
 import type { PetFilters } from './types/pet';
 
@@ -31,6 +32,7 @@ function App() {
       <Routes>
         <Route path="/" element={<CatalogPage />} />
         <Route path="/pets/:petId" element={<PetDetail />} />
+        <Route path="/pets/:petId/adopt" element={<AdoptionForm />} />
       </Routes>
     </div>
   );
