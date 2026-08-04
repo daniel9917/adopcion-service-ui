@@ -1,5 +1,6 @@
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { usePetDetail } from '../hooks/usePetDetail';
+import { useAuth } from '../context/AuthContext';
 import { ImageCarousel } from './ImageCarousel';
 import {
   ArrowLeft,
@@ -52,6 +53,8 @@ function StatusBadge({ status }: { status: string }) {
 export function PetDetail() {
   const { petId } = useParams<{ petId: string }>();
   const { pet, imageUrls, loading, error } = usePetDetail(Number(petId));
+  const { isAuthenticated, openLoginModal } = useAuth();
+  const navigate = useNavigate();
 
   if (loading)
     return (
@@ -118,10 +121,20 @@ export function PetDetail() {
             </span>
           </div>
 
-          <Link to={`/pets/${pet.id}/adopt`} className="btnPrimary petDetailAdoptBtn">
+          <button
+            type="button"
+            className="btnPrimary petDetailAdoptBtn"
+            onClick={() => {
+              if (isAuthenticated) {
+                navigate(`/pets/${pet.id}/adopt`);
+              } else {
+                openLoginModal(`/pets/${pet.id}/adopt`);
+              }
+            }}
+          >
             <Heart className="btnIcon" />
             Adopt me!
-          </Link>
+          </button>
         </div>
       </div>
     </div>

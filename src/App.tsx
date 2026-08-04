@@ -1,10 +1,14 @@
 import { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, useNavigate } from 'react-router-dom';
+import { Navbar } from './components/Navbar';
 import { AppHeader } from './components/AppHeader';
 import { PetList } from './components/PetList';
 import { PetSearch } from './components/PetSearch';
 import { PetDetail } from './components/PetDetail';
 import { AdoptionForm } from './components/AdoptionForm';
+import { LoginModal } from './components/LoginModal';
+import { RegisterForm } from './components/RegisterForm';
+import { useAuth } from './context/AuthContext';
 import { usePets } from './hooks/usePets';
 import type { PetFilters } from './types/pet';
 
@@ -27,14 +31,28 @@ function CatalogPage() {
 }
 
 function App() {
+  const { loginModalOpen, closeLoginModal, loginPendingPath } = useAuth();
+  const navigate = useNavigate();
+
+  function handleLoginSuccess() {
+    const pendingPath = loginPendingPath;
+    closeLoginModal();
+    if (pendingPath) navigate(pendingPath);
+  }
+
   return (
-    <div className="page">
-      <Routes>
-        <Route path="/" element={<CatalogPage />} />
-        <Route path="/pets/:petId" element={<PetDetail />} />
-        <Route path="/pets/:petId/adopt" element={<AdoptionForm />} />
-      </Routes>
-    </div>
+    <>
+      <Navbar />
+      <div className="page">
+        <Routes>
+          <Route path="/" element={<CatalogPage />} />
+          <Route path="/pets/:petId" element={<PetDetail />} />
+          <Route path="/pets/:petId/adopt" element={<AdoptionForm />} />
+          <Route path="/register" element={<RegisterForm />} />
+        </Routes>
+      </div>
+      <LoginModal open={loginModalOpen} onClose={closeLoginModal} onSuccess={handleLoginSuccess} />
+    </>
   );
 }
 

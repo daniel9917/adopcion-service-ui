@@ -1,5 +1,4 @@
 export type ApplicationCreateRequest = {
-  userId: number;
   petId: number;
   applicantName: string;
   applicantEmail: string;

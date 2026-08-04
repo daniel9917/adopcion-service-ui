@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { CheckCircle, ArrowLeft, Heart } from 'lucide-react';
 import { usePetDetail } from '../hooks/usePetDetail';
 import { useCreateApplication } from '../hooks/useCreateApplication';
+import { useAuth } from '../context/AuthContext';
+import { ApiError } from '../lib/api';
 
 function formatSpecies(species: string): string {
   return species.charAt(0) + species.slice(1).toLowerCase();
@@ -26,6 +28,7 @@ export function AdoptionForm() {
   const numericPetId = Number(petId);
   const { pet, loading: petLoading, error: petError } = usePetDetail(numericPetId);
   const { submit, loading, error, data } = useCreateApplication();
+  const { openLoginModal } = useAuth();
 
   const [applicantName, setApplicantName] = useState('');
   const [applicantEmail, setApplicantEmail] = useState('');
@@ -56,14 +59,19 @@ export function AdoptionForm() {
     setFieldErrors(errors);
     if (Object.keys(errors).length > 0) return;
 
-    await submit({
-      userId: 3,
-      petId: numericPetId,
-      applicantName: applicantName.trim(),
-      applicantEmail: applicantEmail.trim(),
-      applicantPhone: applicantPhone.trim(),
-      message: message.trim(),
-    });
+    try {
+      await submit({
+        petId: numericPetId,
+        applicantName: applicantName.trim(),
+        applicantEmail: applicantEmail.trim(),
+        applicantPhone: applicantPhone.trim(),
+        message: message.trim(),
+      });
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        openLoginModal();
+      }
+    }
   }
 
   if (petLoading) {

@@ -1,7 +1,6 @@
 import { useState } from 'react';
+import { apiFetch, ApiError } from '../lib/api';
 import type { ApplicationCreateRequest, ApplicationResponse } from '../types/application';
-
-const API_BASE = '/api';
 
 export function useCreateApplication() {
   const [loading, setLoading] = useState(false);
@@ -14,21 +13,15 @@ export function useCreateApplication() {
     setData(null);
 
     try {
-      const res = await fetch(`${API_BASE}/applications`, {
+      const result = await apiFetch<ApplicationResponse>('/applications', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.message ?? `Request failed (${res.status})`);
-      }
-
-      const result = (await res.json()) as ApplicationResponse;
       setData(result);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unexpected error');
+      const message = err instanceof Error ? err.message : 'Unexpected error';
+      setError(message);
+      throw err instanceof ApiError ? err : new Error(message);
     } finally {
       setLoading(false);
     }

@@ -155,3 +155,67 @@ The initial frontend is complete when:
 - each pet card shows name, age in months, and an image
 - the UI works on mobile and desktop
 - errors and empty states are handled gracefully
+
+---
+
+# Phase 4: Authentication, registration, and navigation
+
+This phase builds on the authenticated endpoints in the OpenAPI contract:
+`POST /auth/login`, `POST /users`, and the token-protected `POST /applications`.
+
+## 1. Goal
+
+Let visitors:
+- create a user account (REGULAR only)
+- sign in with email and password to obtain a JWT
+- have the frontend attach the token to authenticated requests
+- be prompted to sign in when they try to adopt a pet
+- navigate between views through a persistent menu
+
+## 2. Auth session and shared API client
+
+- `src/types/auth.ts` — `LoginRequest`, `LoginResponse`, `UserType`, `UserCreateRequest`, `UserResponse`, `AuthSession`
+- `src/lib/api.ts` — `apiFetch(path, options)`:
+  - attaches `Authorization: Bearer <token>` when a session exists
+  - parses backend `ErrorResponse.message` into an `ApiError` with the HTTP status
+  - on 401 clears the stored session and dispatches an `auth-expired` event
+  - storage helpers for the session (localStorage key `adoption.auth`)
+- `src/context/AuthContext.tsx` — `AuthProvider` exposing:
+  - `session`, `isAuthenticated`, `login(email, password)`, `logout()`
+  - `loginModalOpen`, `openLoginModal(pendingPath?)`, `closeLoginModal()`, `loginPendingPath`
+  - restores the session from localStorage on load and treats expired tokens as logged out
+
+## 3. Login modal
+
+- `src/components/LoginModal.tsx` — inline modal (overlay + card) with email/password
+- client-side validation, loading state, and server error display (e.g. "Invalid email or password")
+- on success: optional navigation to a `pendingPath` (set when gating adoption); otherwise the user stays put
+
+## 4. Auth-gated adoption
+
+- `src/components/PetDetail.tsx` — "Adopt me!" becomes a button:
+  - authenticated → navigate to `/pets/:petId/adopt`
+  - unauthenticated → `openLoginModal('/pets/:petId/adopt')`
+- `src/components/AdoptionForm.tsx` — on a 401 mid-form (expired token) reopens the login modal and preserves typed data
+- `src/hooks/useCreateApplication.ts` — uses `apiFetch`; applicant comes from the token (removed hardcoded `userId`)
+
+## 5. Registration page
+
+- route `/register` → `src/components/RegisterForm.tsx`
+- fields: name, lastName, email, password, city, phoneNumber; `userType` fixed to REGULAR
+- posts to `POST /users` (public endpoint)
+- on success, auto-signs in via `login()` and navigates to `/`
+
+## 6. Navigation
+
+- `src/components/Navbar.tsx` — sticky bar rendered above the routes on every page
+- logged out: "Sign in" (opens modal) and "Sign up" (`/register`)
+- logged in: user name and "Log out"
+- `src/App.tsx` renders the navbar in a shared layout and owns the `LoginModal`
+
+## 7. Out of scope
+
+- applications list/review/status-update views (backend is ready; kept for a follow-up phase)
+- token refresh on expiry
+- ORGANIZATION self-registration
+
