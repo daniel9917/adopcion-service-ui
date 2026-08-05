@@ -6,16 +6,29 @@ export type ApplicationCreateRequest = {
   message: string | null;
 };
 
+export type ApplicationStatus = 'PENDING' | 'NEEDS_INFO' | 'APPROVED' | 'REJECTED';
+
 export type ApplicationResponse = {
-  id: number;
+  applicationId: number;
   userId: number;
   petId: number;
   applicantName: string;
   applicantEmail: string;
   applicantPhone: string;
   message: string | null;
-  status: string;
-  reviewNotes: string | null;
+  status: ApplicationStatus;
   createdAt: string;
   updatedAt: string;
+};
+
+export type ApplicationPage = {
+  content: ApplicationResponse[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  numberOfElements: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
 };

@@ -8,6 +8,8 @@ import { PetDetail } from './components/PetDetail';
 import { AdoptionForm } from './components/AdoptionForm';
 import { LoginModal } from './components/LoginModal';
 import { RegisterForm } from './components/RegisterForm';
+import { ApplicationsDashboardPage } from './components/ApplicationsDashboardPage';
+import { MyApplicationsPage } from './components/MyApplicationsPage';
 import { useAuth } from './context/AuthContext';
 import { usePets } from './hooks/usePets';
 import type { PetFilters } from './types/pet';
@@ -49,6 +51,8 @@ function App() {
           <Route path="/pets/:petId" element={<PetDetail />} />
           <Route path="/pets/:petId/adopt" element={<AdoptionForm />} />
           <Route path="/register" element={<RegisterForm />} />
+          <Route path="/admin/applications" element={<ApplicationsDashboardPage />} />
+          <Route path="/my-applications" element={<MyApplicationsPage />} />
         </Routes>
       </div>
       <LoginModal open={loginModalOpen} onClose={closeLoginModal} onSuccess={handleLoginSuccess} />

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LogOut, PawPrint } from 'lucide-react';
+import { ClipboardList, Inbox, LogOut, PawPrint } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function Navbar() {
@@ -21,6 +21,15 @@ export function Navbar() {
 
           {isAuthenticated ? (
             <div className="navbarUser">
+              {session?.userType === 'ORGANIZATION' ? (
+                <Link to="/admin/applications" className="navbarLink">
+                  <ClipboardList className="btnIcon" /> Applications
+                </Link>
+              ) : (
+                <Link to="/my-applications" className="navbarLink">
+                  <Inbox className="btnIcon" /> My applications
+                </Link>
+              )}
               <span className="navbarUserName">{session?.name}</span>
               <button type="button" className="btnSecondary navbarLogout" onClick={logout}>
                 <LogOut className="btnIcon" /> Log out

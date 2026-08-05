@@ -825,3 +825,162 @@ h2 {
     width: 100%;
   }
 }
+
+.applicationsPage {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.applicationsHeader {
+  margin-bottom: 1.5rem;
+}
+
+.applicationsHeader h1 {
+  margin: 0.5rem 0 0.25rem;
+}
+
+.applicationsHeaderIcon {
+  width: 36px;
+  height: 36px;
+  color: #6366f1;
+}
+
+.applicationsTableWrap {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  overflow-x: auto;
+}
+
+.applicationsTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.applicationsTable th {
+  text-align: left;
+  padding: 0.9rem 1rem;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+
+.applicationsTable td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: top;
+}
+
+.applicationsTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.applicationsTable tbody tr:hover {
+  background: #fafaff;
+}
+
+.applicationsCellName {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.applicationsLink {
+  color: #6366f1;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.applicationsLink:hover {
+  text-decoration: underline;
+}
+
+.applicationsPhone {
+  display: block;
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+.applicationsDate {
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.badge--needs-info {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.badge--approved {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.badge--rejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.paginationBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.paginationBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.paginationInfo {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.accessDenied {
+  max-width: 480px;
+  margin: 3rem auto;
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  padding: 2.5rem;
+}
+
+.accessDenied h1 {
+  margin: 0.75rem 0 0.5rem;
+}
+
+.accessDenied p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.accessDeniedIcon {
+  width: 40px;
+  height: 40px;
+  color: #ef4444;
+}
+
+@media (max-width: 768px) {
+  .applicationsTableWrap {
+    border-radius: 12px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+}
