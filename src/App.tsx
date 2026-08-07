@@ -10,6 +10,7 @@ import { LoginModal } from './components/LoginModal';
 import { RegisterForm } from './components/RegisterForm';
 import { ApplicationsDashboardPage } from './components/ApplicationsDashboardPage';
 import { MyApplicationsPage } from './components/MyApplicationsPage';
+import { ApplicationDetailPage } from './components/ApplicationDetailPage';
 import { useAuth } from './context/AuthContext';
 import { usePets } from './hooks/usePets';
 import type { PetFilters } from './types/pet';
@@ -53,6 +54,7 @@ function App() {
           <Route path="/register" element={<RegisterForm />} />
           <Route path="/admin/applications" element={<ApplicationsDashboardPage />} />
           <Route path="/my-applications" element={<MyApplicationsPage />} />
+          <Route path="/applications/:applicationId" element={<ApplicationDetailPage />} />
         </Routes>
       </div>
       <LoginModal open={loginModalOpen} onClose={closeLoginModal} onSuccess={handleLoginSuccess} />

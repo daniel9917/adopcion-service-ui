@@ -872,7 +872,7 @@ h2 {
 .applicationsTable td {
   padding: 0.9rem 1rem;
   border-bottom: 1px solid #f3f4f6;
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .applicationsTable tbody tr:last-child td {
@@ -908,6 +908,46 @@ h2 {
 .applicationsDate {
   color: #6b7280;
   white-space: nowrap;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.applicationsActions {
+  width: 1%;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.applicationsViewLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: #6366f1;
+  background: #eef2ff;
+  transition: background 0.15s, color 0.15s;
+}
+
+.applicationsViewLink:hover {
+  background: #6366f1;
+  color: white;
+}
+
+.applicationsViewIcon {
+  width: 18px;
+  height: 18px;
 }
 
 .badge--needs-info {
@@ -975,9 +1015,144 @@ h2 {
   color: #ef4444;
 }
 
+.applicationDetail {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.applicationDetailHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.applicationDetailHeader h1 {
+  margin: 0;
+}
+
+.applicationDetailGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.applicationCard {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+  padding: 1.5rem;
+}
+
+.applicationCardTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  color: #1f2937;
+}
+
+.applicationCardIcon {
+  width: 20px;
+  height: 20px;
+  color: #6366f1;
+}
+
+.applicationCardBlock h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b7280;
+}
+
+.applicationMessage {
+  margin: 0 0 1rem;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.applicationMessageEmpty {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.applicationMetaList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 8px;
+}
+
+.applicationMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #4b5563;
+  font-size: 0.92rem;
+}
+
+.applicationMetaIcon {
+  width: 16px;
+  height: 16px;
+  color: #6366f1;
+  flex-shrink: 0;
+}
+
+.applicationPet {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.applicationPetImages .carouselMain,
+.applicationPetImages .carouselEmpty {
+  height: 240px;
+}
+
+.applicationPetLink {
+  text-decoration: none;
+}
+
+.applicationPetLink h3 {
+  margin: 0 0 0.35rem;
+  color: #1f2937;
+}
+
+.applicationPetLink:hover h3 {
+  color: #6366f1;
+}
+
+.applicationPetMeta {
+  margin: 0.25rem 0;
+  color: #6b7280;
+  font-size: 0.92rem;
+}
+
+.applicationPetDescription {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+  color: #374151;
+}
+
+.applicationUserName {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1f2937;
+}
+
 @media (max-width: 768px) {
   .applicationsTableWrap {
     border-radius: 12px;
+  }
+
+  .applicationPet {
+    grid-template-columns: 1fr;
   }
 
   .pagination {

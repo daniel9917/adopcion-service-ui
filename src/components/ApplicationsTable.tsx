@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ClipboardList } from 'lucide-react';
 import type { ApplicationResponse } from '../types/application';
 import { StatusBadge } from './StatusBadge';
 
@@ -32,6 +34,9 @@ export function ApplicationsTable({ applications, petNames, emptyMessage }: Appl
             <th scope="col">Pet</th>
             <th scope="col">Status</th>
             <th scope="col">Submitted</th>
+            <th scope="col">
+              <span className="srOnly">Details</span>
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -49,6 +54,16 @@ export function ApplicationsTable({ applications, petNames, emptyMessage }: Appl
                 <StatusBadge status={application.status} />
               </td>
               <td className="applicationsDate">{formatDate(application.createdAt)}</td>
+              <td className="applicationsActions">
+                <Link
+                  to={`/applications/${application.applicationId}`}
+                  className="applicationsViewLink"
+                  aria-label={`View details of application ${application.applicationId}`}
+                  title="View application details"
+                >
+                  <ClipboardList className="applicationsViewIcon" />
+                </Link>
+              </td>
             </tr>
           ))}
         </tbody>
