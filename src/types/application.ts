@@ -6,7 +6,26 @@ export type ApplicationCreateRequest = {
   message: string | null;
 };
 
-export type ApplicationStatus = 'PENDING' | 'NEEDS_INFO' | 'APPROVED' | 'REJECTED';
+export type ApplicationStatus = 'PENDING' | 'NEEDS_INFO' | 'APPROVED' | 'REJECTED' | 'COMPLETED';
+
+export type ApplicationPatchRequest = {
+  status: ApplicationStatus;
+  applicantName?: string | null;
+  applicantEmail?: string | null;
+  applicantPhone?: string | null;
+  message?: string | null;
+};
+
+export type AdoptionApplicationReviewNoteCreateRequest = {
+  note: string;
+};
+
+export type AdoptionApplicationReviewNoteResponse = {
+  id: number;
+  note: string;
+  createdBy: string;
+  createdAt: string;
+};
 
 export type ApplicationResponse = {
   applicationId: number;

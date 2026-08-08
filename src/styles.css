@@ -951,18 +951,28 @@ h2 {
 }
 
 .badge--needs-info {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.badge--app-pending {
+  background: #fef9c3;
+  color: #854d0e;
 }
 
 .badge--approved {
-  background: #dcfce7;
-  color: #166534;
+  background: #dbeafe;
+  color: #1e40af;
 }
 
 .badge--rejected {
   background: #fee2e2;
   color: #991b1b;
+}
+
+.badge--completed {
+  background: #dcfce7;
+  color: #166534;
 }
 
 .pagination {
@@ -1020,17 +1030,6 @@ h2 {
   margin: 0 auto;
 }
 
-.applicationDetailHeader {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.applicationDetailHeader h1 {
-  margin: 0;
-}
-
 .applicationDetailGrid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1051,6 +1050,10 @@ h2 {
   margin: 0 0 1rem;
   font-size: 1.05rem;
   color: #1f2937;
+}
+
+.applicationCardTitle .badge {
+  margin-left: auto;
 }
 
 .applicationCardIcon {
@@ -1146,6 +1149,329 @@ h2 {
   color: #1f2937;
 }
 
+.applicationDetailLayout {
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.applicationDetailSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: 1rem;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  min-width: 0;
+}
+
+.applicationDetailMain {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+}
+
+.conversationCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.conversationEmpty {
+  margin: 0;
+  color: #9ca3af;
+  font-style: italic;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.conversationList {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.conversationBubble {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.conversationBubbleOwn {
+  flex-direction: row-reverse;
+}
+
+.conversationAvatar {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: white;
+  background: #6366f1;
+}
+
+.conversationContent {
+  max-width: 82%;
+}
+
+.conversationBubbleOwn .conversationContent {
+  text-align: right;
+}
+
+.conversationBubbleMeta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.2rem;
+}
+
+.conversationBubbleOwn .conversationBubbleMeta {
+  flex-direction: row-reverse;
+}
+
+.conversationAuthor {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #374151;
+}
+
+.conversationDate {
+  font-size: 0.72rem;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.conversationText {
+  margin: 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 12px;
+  line-height: 1.55;
+  font-size: 0.92rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  display: inline-block;
+}
+
+.conversationBubbleOther .conversationText {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  color: #1e293b;
+  border-bottom-left-radius: 4px;
+}
+
+.conversationBubbleOwn .conversationText {
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #312e81;
+  border-bottom-right-radius: 4px;
+}
+
+.conversationComposer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.conversationTextarea {
+  min-height: 80px;
+}
+
+.conversationSubmit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.conversationSubmit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.reviewPanel {
+  border: 1px solid #e0e7ff;
+}
+
+.reviewEditFields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.reviewStatusOptions {
+  border: none;
+  margin: 0 0 1.25rem;
+  padding: 0 0 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.reviewStatusOptions legend {
+  margin-bottom: 0.35rem;
+}
+
+.statusOptionCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.statusOptionCard:hover {
+  transform: translateY(-1px);
+}
+
+.statusOptionCard--selected {
+  border-color: #6366f1;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+}
+
+.statusOptionCard input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.statusOptionIcon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.statusOptionLabel {
+  flex: 1;
+}
+
+.statusOptionCheck {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.statusOptionCard--selected .statusOptionCheck {
+  opacity: 1;
+}
+
+.statusOptionPending {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.statusOptionPending:hover,
+.statusOptionPending.statusOptionCard--selected {
+  background: #fef08a;
+}
+
+.statusOptionNeedsInfo {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.statusOptionNeedsInfo:hover,
+.statusOptionNeedsInfo.statusOptionCard--selected {
+  background: #fed7aa;
+}
+
+.statusOptionApproved {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.statusOptionApproved:hover,
+.statusOptionApproved.statusOptionCard--selected {
+  background: #bfdbfe;
+}
+
+.statusOptionRejected {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.statusOptionRejected:hover,
+.statusOptionRejected.statusOptionCard--selected {
+  background: #fecaca;
+}
+
+.statusOptionCompleted {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.statusOptionCompleted:hover,
+.statusOptionCompleted.statusOptionCard--selected {
+  background: #bbf7d0;
+}
+
+.reviewCommentForm {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.reviewCommentTextarea {
+  min-height: 90px;
+}
+
+.reviewSubmitBtn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.reviewSubmitBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+  .applicationDetailLayout {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .applicationDetailSidebar {
+    order: 2;
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .applicationDetailMain {
+    order: 1;
+  }
+}
+
 @media (max-width: 768px) {
   .applicationsTableWrap {
     border-radius: 12px;
@@ -1157,5 +1483,21 @@ h2 {
 
   .pagination {
     flex-wrap: wrap;
+  }
+
+  .conversationBubbleMeta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+
+  .conversationBubbleOwn .conversationBubbleMeta {
+    align-items: flex-end;
+  }
+
+  .conversationSubmit,
+  .reviewSubmitBtn {
+    align-self: stretch;
+    justify-content: center;
   }
 }
